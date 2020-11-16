@@ -24,7 +24,15 @@ The type can return tag’s size:`size()`; tuple containing values in the tag: `
 
 ### Dynamic Tags
 
-Dynamic tags have no restriction on size or type of values at each level. Tag size can increase during the execution and types of values can differ for each level and even for the children of the same parent. This is achieved through type erasure. Contained type type have to support hashing and equality comparison in order to be used with dynamic tags. Values referenced by dynamic tags are shared, not owned as it is case for static tags.
+Dynamic tags have no restriction on size or type of values at each level. Tag size can increase during the execution and types of values can differ for each level and even for the children of the same parent.
+
+| Level: | 0 | 1 | 1 |
+| --- | --- | --- | --- |
+| Dynamic Tag #1 | `8` | `"x"` | `12.3` |
+| Dynamic Tag #2 | `8` | `7.9` |  |
+| Dynamic Tag #3 | `"y"` | `8` |  |
+
+This is achieved through type erasure. Contained type type have to support hashing and equality comparison in order to be used with dynamic tags. Values referenced by dynamic tags are shared, not owned as it is case for static tags.
 
 `frq::dtag` class template is only parameterized by allocator used foo type erasure purposes. Values stored in dynamic tags are wrapped by `frq::dtag_node` type that does type erasure and user can interact with values through `frq::dtag_value` type. `frq::dtag_node` provides interface for hashing, equality comparison and string formatting of stored values. `frq::dtag_value` type is regular type providing access to underlying node storing actual value.
 
