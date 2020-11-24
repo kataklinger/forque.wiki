@@ -1,4 +1,15 @@
-Forque is implemented by `frq::forque` class template which is parameterized by type of the items stored in the queue, type of [tags]( https://github.com/kataklinger/forque/wiki/Tags) used for scheduling, desired [runque]( https://github.com/kataklinger/forque/wiki/Runques) type and allocator.
+Forque is implemented by `frq::forque` class template which is parameterized by type of the items stored in the queue, type of [tags]( https://github.com/kataklinger/forque/wiki/Tags) used for scheduling, desired [runque](https://github.com/kataklinger/forque/wiki/Runques) type and allocator.
+
+```
+template<typename Ty,
+         runlike Runque,
+         taglike Tag,
+         typename Alloc = std::allocator<Ty>>
+class forque;
+```
+
+`Runque` and `Tag` template parameters are constrained by `runlike` and `taglike` concepts.
+
 `frq::forque` has rather simple interface that allows user to:
 1) reserve place in queue for already produced item with specific tag:
 ```
