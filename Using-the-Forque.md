@@ -13,12 +13,16 @@ class forque;
 `frq::forque` has rather simple interface that allows user to:
 1) reserve place in queue for already produced item with specific tag:
 ```
-template<taglike Tag> task<> reserve(Tag const& tag, value_type const& value); // (a)
-template<taglike Tag> task<> reserve(Tag const& tag, value_type&& value); // (b)
+template<taglike Tag>
+task<> reserve(Tag const& tag, value_type const& value); // (a)
+
+template<taglike Tag>
+task<> reserve(Tag const& tag, value_type&& value); // (b)
 ```
 2) reserve place in queue for an item with specific tag that will be produced later:
 ```
-template<taglike Tag> task<reservation_type> reserve(Tag const& tag); // (c)
+template<taglike Tag>
+task<reservation_type> reserve(Tag const& tag); // (c)
 ```
 3) get access to next ready item in runqueue:
 ```
